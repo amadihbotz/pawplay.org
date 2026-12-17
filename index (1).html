@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PawPlay | Free Pet Arcade</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+:root{--bg:#14110f;--card:#211c18;--line:#3a312a;--text:#f4ece4;--mute:#a89b8e;--acc:#ff7a2f;--acc2:#ffb347;--ok:#4ade80;--bad:#f87171;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#fbf5ee;--card:#fff;--line:#eadccd;--text:#2a1f16;--mute:#7a6a5b;--ok:#16a34a;--bad:#dc2626}}
+:root[data-theme="dark"]{--bg:#14110f;--card:#211c18;--line:#3a312a;--text:#f4ece4;--mute:#a89b8e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo span{color:var(--acc)}
+.bal{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700}
+.bal b{color:var(--acc2)}
+.banner{background:var(--acc);color:#1a0e05;text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
+nav{display:flex;gap:8px;padding:16px 20px 0;overflow-x:auto}
+nav button{background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;white-space:nowrap}
+nav button.on{color:#1a0e05;background:var(--acc);border-color:var(--acc)}
+main{max-width:760px;margin:0 auto;padding:20px}
+.hero{text-align:center;padding:18px 0 6px}.hero h1{margin:0 0 6px;font-size:30px}.hero p{margin:0;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+input[type=number]{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;width:120px;font-size:16px}
+.btn{background:var(--acc);color:#1a0e05;border:0;border-radius:10px;padding:11px 20px;font-weight:800;cursor:pointer;font-size:15px}
+.btn.alt{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.btn.sel{outline:2px solid var(--acc2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.msg{min-height:26px;margin-top:10px;font-weight:700}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.coin{width:120px;height:120px;border-radius:50%;margin:10px auto;background:radial-gradient(circle at 35% 30%,var(--acc2),var(--acc));display:flex;align-items:center;justify-content:center;font-size:52px;transition:transform .8s}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:360px;margin:10px auto}
+.tile{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:26px;cursor:pointer}
+.tile.safe{background:rgba(74,222,128,.18)}.tile.mine{background:rgba(248,113,113,.25)}
+.dice{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.dice button{height:80px;border-radius:14px;border:3px solid transparent;cursor:pointer;font-size:26px}
+.dice button.sel{border-color:var(--text)}
+footer{text-align:center;color:var(--mute);font-size:12px;padding:24px 20px 40px}
+.hide{display:none}
+/* ---- visual polish ---- */
+body{font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 15% -10%,color-mix(in srgb,var(--acc) 28%,transparent),transparent 60%),radial-gradient(700px 500px at 100% 10%,color-mix(in srgb,#8b5cf6 22%,transparent),transparent 60%),var(--bg);background-attachment:fixed}
+h1,.logo,.btn,nav button{font-family:Fredoka,Nunito,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700}
+.logo i{font-style:normal;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--acc2),var(--acc));box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 50%,transparent);font-size:22px;transform:rotate(-8deg)}
+.logo span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bal{display:flex;align-items:center;gap:8px;font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.bal:before{content:"🪙"}
+.bal b{font-family:Fredoka,sans-serif;font-size:20px}
+.banner{background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc));background-size:200% 100%;animation:slide 8s linear infinite}
+@keyframes slide{to{background-position:200% 0}}
+nav{justify-content:center;padding-top:22px}
+nav button{border-radius:999px;padding:11px 22px;font-size:16px;transition:transform .15s,box-shadow .15s}
+nav button:hover{transform:translateY(-2px)}
+nav button.on{background:linear-gradient(135deg,var(--acc2),var(--acc));box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 45%,transparent)}
+.hero{padding:30px 0 4px}
+.hero h1{font-size:clamp(32px,7vw,52px);line-height:1.05;margin:10px 0 10px;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pets{display:flex;justify-content:center;gap:10px;font-size:38px}
+.pets span{animation:bob 2.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.pets span:nth-child(2){animation-delay:.3s}.pets span:nth-child(3){animation-delay:.6s}.pets span:nth-child(4){animation-delay:.9s}.pets span:nth-child(5){animation-delay:1.2s}
+@keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
+.chips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips span{background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:800;color:var(--text)}
+.panel{background:linear-gradient(160deg,color-mix(in srgb,var(--card) 92%,#fff 8%),var(--card));border-radius:24px;padding:28px 24px;box-shadow:0 20px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.row{justify-content:center}
+input[type=number]{border-radius:12px;border:2px solid var(--line);font-weight:800;text-align:center;transition:border-color .15s}
+input[type=number]:focus{outline:0;border-color:var(--acc)}
+.btn{border-radius:14px;padding:12px 24px;font-size:16px;font-weight:600;background:linear-gradient(135deg,var(--acc2),var(--acc));box-shadow:0 6px 0 color-mix(in srgb,var(--acc) 55%,#000),0 12px 22px rgba(0,0,0,.25);transition:transform .1s,box-shadow .1s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.btn.alt{background:var(--bg);box-shadow:0 5px 0 var(--line)}
+.btn.sel{outline:0;border-color:var(--acc2);background:color-mix(in srgb,var(--acc) 22%,var(--bg));box-shadow:0 5px 0 var(--acc)}
+.coin{width:150px;height:150px;font-size:70px;margin:6px auto 22px;border:6px solid var(--acc2);box-shadow:inset 0 0 0 6px color-mix(in srgb,var(--acc) 70%,#000),0 0 50px color-mix(in srgb,var(--acc) 55%,transparent),0 18px 30px rgba(0,0,0,.35);animation:bob 3s ease-in-out infinite}
+.grid{gap:10px;max-width:400px;margin:14px auto 6px}
+.tile{border-radius:14px;border:2px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--card) 70%,#fff 12%),var(--bg));box-shadow:0 4px 0 var(--line);transition:transform .12s}
+.tile:hover:not(.safe):not(.mine){transform:translateY(-3px);border-color:var(--acc)}
+.tile.safe{border-color:var(--ok);box-shadow:0 4px 0 var(--ok);animation:pop .35s}
+.tile.mine{border-color:var(--bad);box-shadow:0 4px 0 var(--bad);animation:pop .35s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.dice{gap:14px}
+.dice button{height:96px;border-radius:20px;font-size:34px;border:4px solid transparent;box-shadow:0 7px 0 rgba(0,0,0,.35),inset 0 -8px 16px rgba(0,0,0,.18),inset 0 6px 12px rgba(255,255,255,.3);transition:transform .12s}
+.dice button:hover{transform:translateY(-3px) rotate(-3deg)}
+.dice button.sel{border-color:#fff;transform:translateY(-4px) scale(1.05)}
+.msg{text-align:center;font-size:18px;font-family:Fredoka,sans-serif;margin-top:14px}
+.msg.ok,.msg.bad{animation:pop .4s}
+#reset{opacity:.8}
+footer{border-top:1px solid var(--line);margin-top:30px}
+</style>
+</head>
+<body>
+<div class="banner">Play points only. No deposits, no withdrawals, no real value.</div>
+<header>
+  <div class="logo"><i>🐾</i><div>Paw<span>Play</span></div></div>
+  <div class="bal">Points: <b id="bal">1,000</b></div>
+</header>
+<nav id="nav">
+  <button data-g="flip" class="on">🪙 Coinflip</button>
+  <button data-g="mines">💣 Mines</button>
+  <button data-g="dice">🎲 Color Dice</button>
+</nav>
+<main>
+  <div class="hero"><div class="pets" aria-hidden="true"><span>🐱</span><span>🐶</span><span>🦊</span><span>🐼</span><span>🐉</span></div><h1>The <em>free</em> pet arcade</h1><p>Practice your luck with pretend points. Nothing here is worth anything.</p><div class="chips"><span>✨ 100% free</span><span>🎲 3 games</span><span>🐾 No real value</span></div></div>
+
+  <section class="panel" id="flip">
+    <div class="coin" id="coin">🐱</div>
+    <div class="row">Bet <input type="number" id="fbet" value="50" min="1">
+      <button class="btn alt sel" id="fH">🐱 Cat</button><button class="btn alt" id="fT">🐶 Dog</button>
+      <button class="btn" id="fgo">Flip (1.95×)</button></div>
+    <div class="msg" id="fmsg"></div>
+  </section>
+
+  <section class="panel hide" id="mines">
+    <div class="row">Bet <input type="number" id="mbet" value="50" min="1">
+      Mines <input type="number" id="mcount" value="3" min="1" max="20" style="width:70px">
+      <button class="btn" id="mgo">Start</button><button class="btn alt" id="mcash" disabled>Cash out</button></div>
+    <div class="grid" id="mgrid"></div>
+    <div class="msg" id="mmsg"></div>
+  </section>
+
+  <section class="panel hide" id="dice">
+    <p style="margin-top:0;color:var(--mute)">Pick a color. Match the roll to win 3.8×.</p>
+    <div class="dice" id="dgrid"></div>
+    <div class="row" style="margin-top:14px">Bet <input type="number" id="dbet" value="50" min="1"><button class="btn" id="dgo">Roll</button></div>
+    <div class="msg" id="dmsg"></div>
+  </section>
+
+  <div style="text-align:center;margin-top:18px"><button class="btn alt" id="reset">Reset to 1,000 points</button></div>
+</main>
+<footer>PawPlay is a free entertainment demo and is not affiliated with any game or company. For fun only.</footer>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var bal=1000;
+try{var s=localStorage.getItem("pawplay");if(s&&!isNaN(+s))bal=+s}catch(e){}
+function draw(){$("bal").textContent=Math.floor(bal).toLocaleString();try{localStorage.setItem("pawplay",bal)}catch(e){}}
+function bet(id){var v=Math.floor(+$(id).value);if(!(v>=1)||v>bal){return 0}return v}
+function say(id,t,c){var e=$(id);e.textContent=t;e.className="msg "+(c||"")}
+draw();
+
+document.querySelectorAll("#nav button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("#nav button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+  ["flip","mines","dice"].forEach(function(g){$(g).classList.toggle("hide",g!==b.dataset.g)})}});
+
+$("reset").onclick=function(){bal=1000;draw()};
+
+/* Coinflip */
+var pick=0;
+$("fH").onclick=function(){pick=0;$("fH").classList.add("sel");$("fT").classList.remove("sel")};
+$("fT").onclick=function(){pick=1;$("fT").classList.add("sel");$("fH").classList.remove("sel")};
+var spin=0;
+$("fgo").onclick=function(){
+  var b=bet("fbet");if(!b){say("fmsg","Enter a bet you can afford.","bad");return}
+  bal-=b;draw();$("fgo").disabled=true;
+  var r=Math.random()<.5?0:1;spin+=720+(r?180:0);
+  $("coin").style.transform="rotateY("+spin+"deg)";
+  setTimeout(function(){
+    $("coin").textContent=r?"🐶":"🐱";
+    if(r===pick){bal+=b*1.95;say("fmsg","You won "+Math.floor(b*.95)+" points!","ok")}else say("fmsg","Not this time.","bad");
+    draw();$("fgo").disabled=false},850)};
+
+/* Mines */
+var mg=null;
+function mult(n,m){var x=.97;for(var i=0;i<n;i++)x*=(25-i)/(25-m-i);return x}
+function build(){var g=$("mgrid");g.innerHTML="";for(var i=0;i<25;i++){(function(i){var t=document.createElement("button");t.className="tile";t.onclick=function(){pickTile(i,t)};g.appendChild(t)})(i)}}
+function reveal(){var t=$("mgrid").children;for(var i=0;i<25;i++){if(mg.mines.indexOf(i)>-1){t[i].textContent="💣";t[i].classList.add("mine")}}}
+function pickTile(i,t){
+  if(!mg||mg.over||t.textContent)return;
+  if(mg.mines.indexOf(i)>-1){mg.over=true;reveal();say("mmsg","Boom! You lost "+mg.bet+" points.","bad");$("mgo").disabled=false;$("mcash").disabled=true;return}
+  mg.n++;t.textContent="🐾";t.classList.add("safe");
+  say("mmsg","Safe picks: "+mg.n+" | Cash out now: "+Math.floor(mg.bet*mult(mg.n,mg.m))+" points","ok");
+  $("mcash").disabled=false}
+$("mgo").onclick=function(){
+  var b=bet("mbet"),m=Math.min(20,Math.max(1,Math.floor(+$("mcount").value)||3));
+  if(!b){say("mmsg","Enter a bet you can afford.","bad");return}
+  bal-=b;draw();build();
+  var mines=[];while(mines.length<m){var r=Math.floor(Math.random()*25);if(mines.indexOf(r)<0)mines.push(r)}
+  mg={bet:b,m:m,mines:mines,n:0,over:false};
+  $("mgo").disabled=true;say("mmsg","Find the paws, dodge the bombs.","")};
+$("mcash").onclick=function(){
+  if(!mg||mg.over||!mg.n)return;
+  var w=mg.bet*mult(mg.n,mg.m);bal+=w;draw();mg.over=true;reveal();
+  say("mmsg","Cashed out "+Math.floor(w)+" points!","ok");
+  $("mgo").disabled=false;$("mcash").disabled=true};
+build();
+
+/* Color dice */
+var cols=["#ef4444","#3b82f6","#22c55e","#eab308"],dpick=0;
+cols.forEach(function(c,i){var b=document.createElement("button");b.style.background=c;b.textContent="🎲";
+  if(i===0)b.className="sel";
+  b.onclick=function(){dpick=i;[].forEach.call($("dgrid").children,function(x,j){x.classList.toggle("sel",j===i)})};
+  $("dgrid").appendChild(b)});
+$("dgo").onclick=function(){
+  var b=bet("dbet");if(!b){say("dmsg","Enter a bet you can afford.","bad");return}
+  bal-=b;draw();var r=Math.floor(Math.random()*4);
+  if(r===dpick){bal+=b*3.8;say("dmsg","Match! You won "+Math.floor(b*2.8)+" points!","ok")}
+  else say("dmsg","Rolled "+["red","blue","green","yellow"][r]+". Better luck next time.","bad");
+  draw()};
+</script>
+</body>
+</html>
